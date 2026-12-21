@@ -13,10 +13,15 @@ automation:
       tool_setup: "GPT, Astra and Gemini/Helium used for mathematical discovery, proof construction, formalization, manuscript and distinct AI audits; human directed research, selected results and authorized dissemination."
 review:
   status: agent-reviewed
-  notes: "Original companion rebuilt in a fresh project using cached pinned Mathlib; 161 modules, 418 unique axiom reports. Only part of the mathematics has been checked or understood by the human author; no full human proof review or external human peer review. Module-system port: clean direct-CLI rebuild of all 161 original modules and both selected wrappers; 427 axiom reports (422 unique names), only standard axioms; Comparator matched statements and checked axioms on exports; Lean default kernel and con-ron accepted the same Solution export in direct invocations. Comparator sandboxed kernel subprocess was blocked by local environment restrictions. Official registry review not performed."
+  notes: "Original companion rebuilt in a fresh project using cached pinned Mathlib; 161 modules, 418 unique axiom reports. Only part of the mathematics has been checked or understood by the human author; no full human proof review or external human peer review. Module-system port: clean direct-CLI rebuild of all 161 original modules and both selected wrappers; 427 axiom reports (422 unique names), only standard axioms; Comparator matched statements and checked axioms on exports; Lean default kernel and con-ron accepted the same Solution export in direct invocations. Comparator sandboxed kernel subprocess was blocked by local environment restrictions. At the initial submitted commit b6f04e3a0059dbafc1447ac8cf67796c23b8556b, independent GitHub-hosted Lake verification and Palomar mechanical verification passed for both selected theorems; Palomar automated editorial review found no blocking problems and requested the structured provenance entry added here. This metadata-only revision has not yet been reviewed. No human peer review is implied."
 sources:
   - title: "Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems"
     authors: [Tae Coshida]
     type: paper
     relationship: formalizes
     url: "https://doi.org/10.5281/zenodo.25466797"
+
+related_formalizations:
+  - id: "https://github.com/taecoshida/mathematical-discoveries/tree/5823fc87c648da057250f1119f1fce57c1985a08/results/2026-12-21-line-sum-universality"
+    relationship: adapts
+    note: "Earlier companion Lean development at immutable commit 5823fc87c648da057250f1119f1fce57c1985a08. This repository ports its substantive proof sources to Lean's module system and selects two results for Comparator verification; it does not claim an independent formalization."
