@@ -1,2 +1,15 @@
-# line-sum-palomar
-Lean 4 formalization of selected line-sum threshold and universal realization theorems; Palomar registration candidate.
+# Sharp ternary imbalance threshold and sparse universal realization
+Public registration candidate. Independent GitHub Actions verification is required before submission; consult the workflow results for the exact commit. This repository is not yet a registered Palomar result.
+
+Paper: https://doi.org/10.5281/zenodo.25466797
+Original pinned proof source: https://github.com/taecoshida/mathematical-discoveries/tree/5823fc87c648da057250f1119f1fce57c1985a08/results/2026-12-21-line-sum-universality
+
+Scope: the comparator targets the exact original explicit ternary threshold/lower growth witness and ternary sparse dimension theorem (universal unique realization over additive commutative groups). It does NOT claim to register every theorem of the paper, the q>=4 threshold, or the binary obstruction/presentation-group equivalence. Definitions in both comparator files are duplicated to permit independent Challenge elaboration. Both definitions and the exact named statements were matched by Comparator on explicit exports, and both wrappers elaborate directly from the original theorem proofs. Sorry is intentional in Challenge only.
+
+The substantive source port adds module/public-import/exposed sections and explicit Mathlib imports, and makes a few previously private definitions public. All 161 original proof modules and both wrappers were rebuilt from an empty temporary project build directory, with Lean 4.37.1 and cached matching Mathlib. The clean source replay reported 427 axiom entries, 422 unique declaration names, only the three standard axioms. Comparator statement matching and permitted-axiom checks succeeded. Lean default kernel and con-ron independently accepted the same exported solution (direct invocation); the sandboxed Comparator run could not start its kernel subprocess because the local bubblewrap network namespace was denied. A clean canonical Lake build and official Palomar mechanical/editorial verification remain to be performed. No edits to previously published artifacts.
+
+Use Lean 4.37.1 and the immutable mathlib v4.37.1 commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. lake-manifest.json is a locally assembled candidate; regenerate with Lake, compare pinned dependency SHAs and confirm using the official cache. Run lake build LRChallenge LRSolution and lake comparator --config comparator.json --paranoid from a fresh checkout with bubblewrap and sufficient disk; CLI verified available in Lean 4.37.1. replay-port.sh is a direct-CLI development preflight, not a substitute for Lake or Palomar. Palomar submission is pending official verification.
+
+AI disclosure: human research direction, selection, and publication responsibility; AI systems did the substantial mathematical derivation, proof and code construction, editing and model-to-model audits. Author has limited mathematical expertise and only partial understanding of the results. Original Lean checks are not independent human peer review. No external human endorsement is implied.
+
+Proposed intake: immutable public commit and comparator.json; substantive source included. Metadata records paper as a previously presented source rather than claiming first presentation in Palomar. Tae Coshida is the author and maintainer; MIT follows the existing companion proof source. No ORCID claimed. No Palomar registration status claimed.

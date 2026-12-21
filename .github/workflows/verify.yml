@@ -1,0 +1,59 @@
+name: Independent Lean verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Verify exact manifest and independently build all modules
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          lake --version
+          echo "Mathlib HEAD: $(git -C .lake/packages/mathlib rev-parse HEAD)"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+          python3 - <<'PY'
+          import json, subprocess, pathlib
+          for pkg in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              actual = subprocess.check_output(['git','-C',f".lake/packages/{pkg['name']}",'rev-parse','HEAD'],text=True).strip()
+              assert actual == pkg['rev'], (pkg['name'],actual,pkg['rev'])
+              print(pkg['name'],actual)
+          PY
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          test ! -e .lake/build/lib/lean/LRSolution.olean
+          test ! -e .lake/build/lib/lean/LRChallenge.olean
+          mapfile -t modules < build_order.txt
+          lake build "${modules[@]}" LRChallenge LRSolution
+          echo 'INDEPENDENT LAKE BUILD PASS'
+          lake env lean LRSolution.lean
+      - name: Export exact claims and check kernels
+        shell: bash
+        run: |
+          set -euxo pipefail
+          names=(LRPalomar.threshold_and_growth_D6 LRPalomar.ternary_sparse_dimension)
+          prelude=(propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam)
+          lake env leanexport LRChallenge -- "${names[@]}" "${prelude[@]}" > "$RUNNER_TEMP/challenge.ndjson"
+          lake env leanexport LRSolution -- "${names[@]}" "${prelude[@]}" > "$RUNNER_TEMP/solution.ndjson"
+          sha256sum "$RUNNER_TEMP/"{challenge,solution}.ndjson
+          lake env leanchecker --from-export "$RUNNER_TEMP/solution.ndjson"
+          lake env con-ron "$RUNNER_TEMP/solution.ndjson"
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          lake comparator --config comparator.json --paranoid

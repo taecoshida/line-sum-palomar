@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LRChallenge",
+  "solution_module": "LRSolution",
+  "theorem_names": [
+    "LRPalomar.threshold_and_growth_D6",
+    "LRPalomar.ternary_sparse_dimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

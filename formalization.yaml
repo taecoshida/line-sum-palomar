@@ -1,0 +1,22 @@
+version: v0.4
+project:
+  name: "Sharp ternary imbalance threshold and sparse universal realization"
+  description: "Two results about fixed-alphabet axis-line-sum systems: a sharp ternary primitive-circuit imbalance threshold with explicit double-exponential growth witnesses, and logarithmic-axis realization of arbitrary integer matrix equations over every additive commutative group, with unique extensions and injective readout. The submission is a port of selected statements from the published companion formalization."
+  authors: [Tae Coshida]
+  responsible_maintainers: [Tae Coshida]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.OC]
+automation:
+  methods:
+    - method: agent
+      tool_setup: "GPT, Astra and Gemini/Helium used for mathematical discovery, proof construction, formalization, manuscript and distinct AI audits; human directed research, selected results and authorized dissemination."
+review:
+  status: agent-reviewed
+  notes: "Original companion rebuilt in a fresh project using cached pinned Mathlib; 161 modules, 418 unique axiom reports. Only part of the mathematics has been checked or understood by the human author; no full human proof review or external human peer review. Module-system port: clean direct-CLI rebuild of all 161 original modules and both selected wrappers; 427 axiom reports (422 unique names), only standard axioms; Comparator matched statements and checked axioms on exports; Lean default kernel and con-ron accepted the same Solution export in direct invocations. Comparator sandboxed kernel subprocess was blocked by local environment restrictions. Official registry review not performed."
+sources:
+  - title: "Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems"
+    authors: [Tae Coshida]
+    type: paper
+    relationship: formalizes
+    url: "https://doi.org/10.5281/zenodo.25466797"

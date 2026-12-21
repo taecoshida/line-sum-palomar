@@ -1,0 +1,498 @@
+name = "LRPalomar"
+defaultTargets = ["LRSolution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "BoxSpan"
+
+[[lean_lib]]
+name = "BoxMasks"
+
+[[lean_lib]]
+name = "AxisRank"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "CircuitCriterion"
+
+[[lean_lib]]
+name = "AxisColor"
+
+[[lean_lib]]
+name = "AxisSums"
+
+[[lean_lib]]
+name = "AxisBinary"
+
+[[lean_lib]]
+name = "AxisSmall"
+
+[[lean_lib]]
+name = "AxisDemand"
+
+[[lean_lib]]
+name = "Compression"
+
+[[lean_lib]]
+name = "CompressionBound"
+
+[[lean_lib]]
+name = "AxisSample"
+
+[[lean_lib]]
+name = "AxisOverlap"
+
+[[lean_lib]]
+name = "TripleCore"
+
+[[lean_lib]]
+name = "TriplePos"
+
+[[lean_lib]]
+name = "TripleOne"
+
+[[lean_lib]]
+name = "TripleDispatch"
+
+[[lean_lib]]
+name = "TripleDarts"
+
+[[lean_lib]]
+name = "AxisTriples"
+
+[[lean_lib]]
+name = "Ambient"
+
+[[lean_lib]]
+name = "Flat"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Final"
+
+[[lean_lib]]
+name = "TapeRepair"
+
+[[lean_lib]]
+name = "AxisSampler"
+
+[[lean_lib]]
+name = "AxisProbability"
+
+[[lean_lib]]
+name = "Padding"
+
+[[lean_lib]]
+name = "SampleLength"
+
+[[lean_lib]]
+name = "LogCircuit"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Width11"
+
+[[lean_lib]]
+name = "Symmetry"
+
+[[lean_lib]]
+name = "ImprovedGrowth"
+
+[[lean_lib]]
+name = "D6Main"
+
+[[lean_lib]]
+name = "QCore"
+
+[[lean_lib]]
+name = "QProduct"
+
+[[lean_lib]]
+name = "QGate"
+
+[[lean_lib]]
+name = "QCoreAux"
+
+[[lean_lib]]
+name = "QAddress"
+
+[[lean_lib]]
+name = "QRoutingBase"
+
+[[lean_lib]]
+name = "QConcreteDefs"
+
+[[lean_lib]]
+name = "QSplit"
+
+[[lean_lib]]
+name = "QLayer"
+
+[[lean_lib]]
+name = "QMatch"
+
+[[lean_lib]]
+name = "QGlue"
+
+[[lean_lib]]
+name = "QGateBox"
+
+[[lean_lib]]
+name = "QConcreteLocal"
+
+[[lean_lib]]
+name = "QRouting"
+
+[[lean_lib]]
+name = "QConcreteSep"
+
+[[lean_lib]]
+name = "QWire"
+
+[[lean_lib]]
+name = "QConcreteOverlap"
+
+[[lean_lib]]
+name = "QProbe"
+
+[[lean_lib]]
+name = "QAddressDim"
+
+[[lean_lib]]
+name = "QDimensions"
+
+[[lean_lib]]
+name = "QRecurrence"
+
+[[lean_lib]]
+name = "QFlatten"
+
+[[lean_lib]]
+name = "QThreshold"
+
+[[lean_lib]]
+name = "QUpper"
+
+[[lean_lib]]
+name = "QMain"
+
+[[lean_lib]]
+name = "QExtremal"
+
+[[lean_lib]]
+name = "QTheta"
+
+[[lean_lib]]
+name = "IsoForwardDefs"
+
+[[lean_lib]]
+name = "IsoForwardLocal"
+
+[[lean_lib]]
+name = "IsoForwardSum"
+
+[[lean_lib]]
+name = "IsoForward"
+
+[[lean_lib]]
+name = "IsoInverseMatch"
+
+[[lean_lib]]
+name = "IsoInverse"
+
+[[lean_lib]]
+name = "GCore"
+
+[[lean_lib]]
+name = "GPad"
+
+[[lean_lib]]
+name = "GRecurrence"
+
+[[lean_lib]]
+name = "GExtend"
+
+[[lean_lib]]
+name = "GUpper"
+
+[[lean_lib]]
+name = "GExtremal"
+
+[[lean_lib]]
+name = "GRecGrowth"
+
+[[lean_lib]]
+name = "GLiftProd"
+
+[[lean_lib]]
+name = "GLift"
+
+[[lean_lib]]
+name = "GAssembleRows"
+
+[[lean_lib]]
+name = "GAssembledGrowth"
+
+[[lean_lib]]
+name = "GThreshold"
+
+[[lean_lib]]
+name = "GPhase"
+
+[[lean_lib]]
+name = "GTile"
+
+[[lean_lib]]
+name = "GAssembly"
+
+[[lean_lib]]
+name = "GAssemblyLaws"
+
+[[lean_lib]]
+name = "GAssemblyUnique"
+
+[[lean_lib]]
+name = "GAssembleProps"
+
+[[lean_lib]]
+name = "GAssemblyProfile"
+
+[[lean_lib]]
+name = "GStar"
+
+[[lean_lib]]
+name = "GStarGate"
+
+[[lean_lib]]
+name = "GStarProbe"
+
+[[lean_lib]]
+name = "GStarAll"
+
+[[lean_lib]]
+name = "GBox4"
+
+[[lean_lib]]
+name = "GGridStar"
+
+[[lean_lib]]
+name = "GTileBox"
+
+[[lean_lib]]
+name = "GTilePorts"
+
+[[lean_lib]]
+name = "GTileConcrete"
+
+[[lean_lib]]
+name = "GSharp"
+
+[[lean_lib]]
+name = "D14Smith"
+
+[[lean_lib]]
+name = "D14SmithMask"
+
+[[lean_lib]]
+name = "D15Packing"
+
+[[lean_lib]]
+name = "D15Anchors"
+
+[[lean_lib]]
+name = "D16FaceDefs"
+
+[[lean_lib]]
+name = "D16Rows"
+
+[[lean_lib]]
+name = "D16RowsFaces"
+
+[[lean_lib]]
+name = "D16RowsLift"
+
+[[lean_lib]]
+name = "D16Face"
+
+[[lean_lib]]
+name = "D16RowsFinal"
+
+[[lean_lib]]
+name = "GFullTile"
+
+[[lean_lib]]
+name = "GPackDefs"
+
+[[lean_lib]]
+name = "GUniversalDef"
+
+[[lean_lib]]
+name = "GPackG"
+
+[[lean_lib]]
+name = "GRecoverPorts"
+
+[[lean_lib]]
+name = "GPackGInverse"
+
+[[lean_lib]]
+name = "GLiftInt"
+
+[[lean_lib]]
+name = "GFullTileConcrete"
+
+[[lean_lib]]
+name = "GUniversal"
+
+[[lean_lib]]
+name = "D14SmithGroup"
+
+[[lean_lib]]
+name = "D14Tile"
+
+[[lean_lib]]
+name = "D14Pack"
+
+[[lean_lib]]
+name = "D14IsoLocal"
+
+[[lean_lib]]
+name = "D14IsoSpans"
+
+[[lean_lib]]
+name = "D14IsoGlue"
+
+[[lean_lib]]
+name = "D14Iso"
+
+[[lean_lib]]
+name = "D14Inverse"
+
+[[lean_lib]]
+name = "D14SmithFinal"
+
+[[lean_lib]]
+name = "D14CoeffBase"
+
+[[lean_lib]]
+name = "D14Coeff"
+
+[[lean_lib]]
+name = "D14SmithMatrix"
+
+[[lean_lib]]
+name = "D14CoeffBits"
+
+[[lean_lib]]
+name = "GLinearKernel"
+
+[[lean_lib]]
+name = "D14RingLinear"
+
+[[lean_lib]]
+name = "GSupportLower"
+
+[[lean_lib]]
+name = "D14Copies"
+
+[[lean_lib]]
+name = "IsoEquiv"
+
+[[lean_lib]]
+name = "Graver"
+
+[[lean_lib]]
+name = "GMarkov"
+
+[[lean_lib]]
+name = "GUniversalTransfer"
+
+[[lean_lib]]
+name = "D14NegProbe"
+
+[[lean_lib]]
+name = "D14Markov"
+
+[[lean_lib]]
+name = "D14Final"
+
+[[lean_lib]]
+name = "D15Sparse"
+
+[[lean_lib]]
+name = "D15SparseUniversal"
+
+[[lean_lib]]
+name = "D14SmithSpan"
+
+[[lean_lib]]
+name = "D14SmithCoker"
+
+[[lean_lib]]
+name = "D15SmithFG"
+
+[[lean_lib]]
+name = "D15Binary"
+
+[[lean_lib]]
+name = "D16BinaryPresentation"
+
+[[lean_lib]]
+name = "D16Compiler"
+
+[[lean_lib]]
+name = "D14MatrixUniversal"
+
+[[lean_lib]]
+name = "D15Application"
+
+[[lean_lib]]
+name = "D15ApplicationCount"
+
+[[lean_lib]]
+name = "D15ApplicationPrime"
+
+[[lean_lib]]
+name = "D16Profiles"
+
+[[lean_lib]]
+name = "D16Rank"
+
+[[lean_lib]]
+name = "D16Obstruction"
+
+[[lean_lib]]
+name = "D15Dimension"
+
+[[lean_lib]]
+name = "D16Odd"
+
+[[lean_lib]]
+name = "D16Threshold"
+
+[[lean_lib]]
+name = "LRChallenge"
+
+[[lean_lib]]
+name = "LRSolution"
+
